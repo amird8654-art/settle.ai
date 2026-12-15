@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BrightBridge AI connects job seekers with meaningful career opportunities.">
+  <title>BrightBridge AI | Find your next opportunity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">B</span> BrightBridge<span class="ai">AI</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+  <nav id="nav">
+    <a href="#jobs">Find jobs</a><a href="#how">How it works</a>
+    <button class="btn btn-light" id="loginOpen">Log in</button>
+    <button class="btn btn-primary" id="registerOpen">Get started</button>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">YOUR CAREER, CONNECTED</span>
+    <h1>Find work that<br><em>moves you forward.</em></h1>
+    <p>Discover opportunities, showcase your skills and let intelligent job matching help you find your next step.</p>
+    <div class="hero-actions"><a class="btn btn-primary btn-lg" href="#jobs">Explore opportunities <span>→</span></a><button class="btn btn-outline btn-lg" id="heroRegister">Create free account</button></div>
+    <div class="trust-row"><span>✓ Free to join</span><span>✓ AI-assisted matching</span><span>✓ Career focused</span></div>
+  </div>
+  <div class="hero-art">
+    <div class="art-glow"></div>
+    <div class="floating-card card-one"><span class="mini-icon">✦</span><div><b>Smart match found</b><small>Python Developer · 92% match</small></div><span class="match">92%</span></div>
+    <div class="profile-card"><div class="profile-top"><div class="avatar">DA</div><div><b>Your next chapter</b><small>Skills that stand out</small></div></div><div class="skill-line"><span>Python</span><span>HTML & CSS</span><span>Machine Learning</span></div><div class="progress"><i></i></div><div class="profile-foot"><span>Profile strength</span><b>78%</b></div></div>
+    <div class="floating-card card-two"><span class="company-icon">⌘</span><div><b>New opportunity</b><small>Remote · Full-time</small></div></div>
+  </div>
+</section>
+
+<section class="stats-strip"><div><b>One place</b><span>for your career journey</span></div><div><b>Smart tools</b><span>to discover your fit</span></div><div><b>Real progress</b><span>track every application</span></div></section>
+
+<section class="section" id="jobs">
+  <div class="section-heading"><div><span class="eyebrow">OPPORTUNITIES AWAIT</span><h2>Explore open positions</h2><p>Find a role that matches your ambition.</p></div><button class="btn btn-outline" id="refreshJobs">Refresh listings ↻</button></div>
+  <div class="search-panel">
+    <label>Keywords<input id="searchQ" placeholder="Job title, company or skill"></label>
+    <label>Location<input id="searchLocation" placeholder="City or remote"></label>
+    <label>Job type<select id="searchType"><option>All</option><option>Full-time</option><option>Part-time</option><option>Internship</option><option>Contract</option><option>Remote</option></select></label>
+    <button class="btn btn-primary search-btn" id="searchBtn">Search jobs</button>
+  </div>
+  <div id="jobNotice" class="notice hidden"></div>
+  <div id="jobGrid" class="job-grid"><div class="empty">Loading opportunities…</div></div>
+</section>
+
+<section class="section how-section" id="how">
+  <div class="section-heading centered"><span class="eyebrow">SIMPLE BY DESIGN</span><h2>Your next role, in three steps</h2><p>A clearer way to move from searching to applying.</p></div>
+  <div class="steps">
+    <article><span class="step-no">01</span><div class="step-icon">◎</div><h3>Create your profile</h3><p>Add your skills, experience and resume to introduce yourself to employers.</p></article>
+    <article><span class="step-no">02</span><div class="step-icon">✧</div><h3>Discover your match</h3><p>Explore openings and use AI-assisted matching to prioritize relevant roles.</p></article>
+    <article><span class="step-no">03</span><div class="step-icon">↗</div><h3>Apply and grow</h3><p>Submit applications and follow their progress from your dashboard.</p></article>
+  </div>
+</section>
+</main>
+
+<footer><a class="brand" href="#"><span class="brand-mark">B</span> BrightBridge<span class="ai">AI</span></a><span>Connecting talent with opportunity.</span><span>© 2026 BrightBridge AI</span></footer>
+
+<div class="modal hidden" id="authModal">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    <div class="modal-brand"><span class="brand-mark">B</span> BrightBridge AI</div>
+    <h2 id="authTitle">Welcome back</h2><p id="authSubtitle">Sign in to continue your journey.</p>
+    <form id="authForm">
+      <div id="nameField" class="hidden"><label>Full name<input id="authName" autocomplete="name"></label></div>
+      <label>Email address<input id="authEmail" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+      <label>Password<input id="authPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters"></label>
+      <div id="roleField" class="hidden"><label>I am a<select id="authRole"><option value="jobseeker">Job seeker</option><option value="employer">Employer</option></select></label></div>
+      <div id="skillsField" class="hidden"><label>Your skills (comma separated)<input id="authSkills" placeholder="Python, HTML, SQL"></label></div>
+      <div id="locationField" class="hidden"><label>Your location<input id="authLocation" placeholder="Jamshedpur"></label></div>
+      <button class="btn btn-primary btn-full" id="authSubmit">Log in</button>
+      <div class="form-message" id="authMessage"></div>
+    </form>
+    <p class="switch-auth" id="switchAuth">New to BrightBridge? <button type="button" id="switchMode">Create an account</button></p>
+  </div>
+</div>
+
+<div class="modal hidden" id="applyModal">
+  <div class="modal-card">
+    <button class="modal-close" id="applyClose">×</button><h2>Apply for this role</h2><p id="applyJobTitle"></p>
+    <form id="applyForm"><input type="hidden" id="applyJobId">
+      <label>Resume (PDF, DOC or DOCX; max 2 MB)<input id="resumeFile" type="file" accept=".pdf,.doc,.docx" required></label>
+      <label>Cover letter (optional)<textarea id="coverLetter" rows="4" placeholder="Tell the employer why you're a good fit…"></textarea></label>
+      <button class="btn btn-primary btn-full">Submit application</button><div class="form-message" id="applyMessage"></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal hidden" id="dashboardModal">
+  <div class="modal-card dashboard-card">
+    <button class="modal-close" id="dashClose">×</button>
+    <div class="dash-header"><div><span class="eyebrow">YOUR WORKSPACE</span><h2 id="dashTitle">Dashboard</h2><p id="dashWelcome"></p></div><button class="btn btn-outline" id="logoutBtn">Log out</button></div>
+    <div id="dashContent"></div>
+  </div>
+</div>
+
+<script src="js/config.js"></script><script src="js/app.js"></script>
+</body></html>

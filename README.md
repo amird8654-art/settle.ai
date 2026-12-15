@@ -1,80 +1,127 @@
-# BrightBridge AI — Smart Job & Recruitment Platform
+settle.ai — AI-Powered Job Board Platform
 
-A full-stack recruitment platform with:
-- Job seeker, employer and admin roles
-- JWT authentication and bcrypt password hashing
-- Job creation, browsing and filtering
-- Resume upload (PDF/DOC/DOCX, max 2 MB)
-- Job applications and employer status updates
+A full-stack recruitment platform connecting job seekers with employers through smart job discovery, applications, and AI-powered job matching.
+
+🚀 Features
+
+- Secure user registration and login
+- Role-based access: Job Seeker, Employer, and Admin
+- Browse, search, and filter job opportunities
+- Create and manage job listings
+- Resume uploads (PDF, DOC, DOCX; maximum 2 MB)
+- Apply for jobs and track applications
+- Employer application management
 - Duplicate application prevention
-- Python AI job matching service (TF-IDF + cosine similarity)
-- Responsive green-and-white frontend
+- AI-powered job matching using TF-IDF and cosine similarity
+- Responsive user interface
 
-## Stack
-Frontend: HTML, CSS, Vanilla JavaScript  
-Backend: Node.js, Express, MongoDB/Mongoose  
-AI service: Python, FastAPI, scikit-learn
+🛠️ Technology Stack
 
-## Requirements
+Frontend: HTML5, CSS3, JavaScript
+
+Backend: Node.js, Express.js, REST API
+
+Database: MongoDB, Mongoose
+
+Authentication: JWT, bcrypt
+
+AI Service: Python, FastAPI, scikit-learn
+
+Deployment: GitHub, Render
+
+📁 Project Structure
+
+settle.ai/
+├── ai-service/
+│   ├── main.py
+│   └── requirements.txt
+├── backend/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── uploads/
+│   ├── server.js
+│   ├── package.json
+│   └── .env.example
+├── frontend/
+│   ├── css/
+│   ├── js/
+│   └── index.html
+├── .gitignore
+└── README.md
+
+⚙️ Backend Setup
+
+1. Requirements
+
 - Node.js 18+
-- Python 3.10+
-- MongoDB Atlas account or local MongoDB
+- MongoDB Atlas or local MongoDB
+- Python 3.10+ (for AI service)
 
-## 1. Configure backend
-Open `backend/.env.example`, copy it to `backend/.env`, and fill in:
-- `MONGO_URI`: MongoDB connection string
-- `JWT_SECRET`: a long random secret
-- `ADMIN_EMAIL`: email address that should receive the admin role during registration
+2. Install dependencies
 
-Never commit `.env` or expose your JWT secret.
-
-## 2. Install and run backend
-```bash
 cd backend
 npm install
-cp .env.example .env
-npm run dev
-```
-On Windows, create `.env` by copying `.env.example` manually if `cp` is unavailable.
 
-Backend runs at http://localhost:5000
+3. Configure environment variables
 
-## 3. Run AI service (optional but recommended)
-Open a second terminal:
-```bash
+Copy ".env.example" to ".env" and configure:
+
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secure_random_secret
+JWT_EXPIRES_IN=7d
+ADMIN_EMAIL=your_admin_email
+CLIENT_ORIGIN=your_frontend_url
+
+Never upload ".env" or expose database credentials.
+
+4. Start backend
+
+npm start
+
+Backend runs on port 5000 by default, or the hosting platform's assigned port.
+
+5. Health Check
+
+GET /api/health
+
+🤖 AI Service Setup
+
 cd ai-service
-python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 uvicorn main:app --reload --port 8000
-```
-AI service runs at http://localhost:8000
 
-## 4. Run frontend
-Serve the `frontend` folder using a local static server, for example:
-```bash
+🌐 Frontend Setup
+
+Serve the "frontend" directory using a local static server.
+
 cd frontend
 python -m http.server 5500
-```
-Open http://localhost:5500
 
-Set `API_BASE` in `frontend/js/config.js` if your backend URL differs.
+Configure the API URL in "frontend/js/config.js" to point to your deployed backend.
 
-## Demo workflow
-1. Register an account with role `jobseeker`.
-2. Register a second account with role `employer`.
-3. Sign in as employer and post a job.
-4. Sign in as job seeker, browse jobs and apply with a resume.
-5. Employer opens Applicants to change application status.
-6. Job seeker opens My Applications to track status.
-7. Use AI Match to compare your skills with job descriptions.
+🔐 Security
 
-## Admin
-For safety, public registration cannot choose the admin role. Set `ADMIN_EMAIL` in `.env`; registering with that exact email assigns the admin role. In production, use a controlled admin provisioning process and do not expose this email.
+- Password hashing using bcrypt
+- JWT-based authentication
+- Role-based authorization
+- Resume upload size restrictions
+- Environment-based secret management
 
-## Notes
-- Uploaded resumes are stored locally in `backend/uploads/resumes`. For production, use private object storage and access controls.
-- Email delivery is not configured in this starter. Add a verified SMTP provider before enabling email notifications.
-- The AI matcher is a transparent baseline (TF-IDF), not a trained hiring model. It should assist discovery, never make hiring decisions.
-- This is an educational MVP. Before production, add rate limiting, email verification, password reset, stronger audit logging, malware scanning, privacy/retention controls and automated tests.
+📌 Project Status
+
+Development and deployment in progress.
+
+👨‍💻 Developer
+
+Danish Amir
+
+Python Developer | AI/ML Enthusiast
+
+- GitHub: https://github.com/amird8654-art
+- Project: https://github.com/amird8654-art/settle.ai
+
+---
+
+settle.ai — Find opportunities. Build your future.
