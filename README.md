@@ -1,80 +1,130 @@
-# settle.ai — Smart Job & Recruitment Platform
+settle.ai — AI-Powered Job Board Platform
 
-A full-stack recruitment platform with:
-- Job seeker, employer and admin roles
-- JWT authentication and bcrypt password hashing
-- Job creation, browsing and filtering
-- Resume upload (PDF/DOC/DOCX, max 2 MB)
-- Job applications and employer status updates
-- Duplicate application prevention
-- Python AI job matching service (TF-IDF + cosine similarity)
-- Responsive green-and-white frontend
+A modern job-board platform connecting job seekers with employers.
 
-## Stack
-Frontend: HTML, CSS, Vanilla JavaScript  
-Backend: Node.js, Express, MongoDB/Mongoose  
-AI service: Python, FastAPI, scikit-learn
+settle.ai is a full-stack job portal designed to simplify job discovery, applications, and recruitment. It provides separate experiences for job seekers, employers, and administrators.
 
-## Requirements
-- Node.js 18+
-- Python 3.10+
-- MongoDB Atlas account or local MongoDB
+🚀 Features
 
-## 1. Configure backend
-Open `backend/.env.example`, copy it to `backend/.env`, and fill in:
-- `MONGO_URI`: MongoDB connection string
-- `JWT_SECRET`: a long random secret
-- `ADMIN_EMAIL`: email address that should receive the admin role during registration
+- User registration and secure login
+- Role-based access for job seekers, employers, and admins
+- Browse and explore job opportunities
+- Search and filter jobs
+- Post and manage job listings
+- Upload resumes (PDF, DOC, DOCX)
+- Apply for available jobs
+- Track and manage applications
+- Employer application management
+- AI-powered job matching service
+- Responsive user interface
 
-Never commit `.env` or expose your JWT secret.
+🛠️ Technology Stack
 
-## 2. Install and run backend
-```bash
-cd backend
+Frontend
+
+- HTML5
+- CSS3
+- JavaScript
+
+Backend
+
+- Node.js
+- Express.js
+- REST API
+- JWT Authentication
+- bcrypt.js
+
+Database
+
+- MongoDB
+- Mongoose
+
+AI Service
+
+- Python
+- FastAPI
+- TF-IDF
+- Cosine Similarity
+
+Deployment
+
+- GitHub
+- Render
+
+📁 Project Structure
+
+settle.ai/
+├── routes/
+│   ├── authRoutes.js
+│   ├── jobRoutes.js
+│   ├── applicationRoutes.js
+│   └── adminRoutes.js
+├── controllers/
+├── models/
+├── middleware/
+├── config.js
+├── server.js
+├── package.json
+├── index.html
+├── style.css
+├── app.js
+├── main.py
+└── requirements.txt
+
+⚙️ Installation and Setup
+
+1. Clone the repository
+
+git clone https://github.com/amird8654-art/settle.ai.git
+cd settle.ai
+
+2. Install dependencies
+
 npm install
-cp .env.example .env
-npm run dev
-```
-On Windows, create `.env` by copying `.env.example` manually if `cp` is unavailable.
 
-Backend runs at http://localhost:5000
+3. Configure environment variables
 
-## 3. Run AI service (optional but recommended)
-Open a second terminal:
-```bash
-cd ai-service
-python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn main:app --reload --port 8000
-```
-AI service runs at http://localhost:8000
+Create a ".env" file in the backend root directory.
 
-## 4. Run frontend
-Serve the `frontend` folder using a local static server, for example:
-```bash
-cd frontend
-python -m http.server 5500
-```
-Open http://localhost:5500
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secure_random_secret
+JWT_EXPIRES_IN=7d
+ADMIN_EMAIL=your_admin_email
+CLIENT_ORIGIN=your_frontend_url
 
-Set `API_BASE` in `frontend/js/config.js` if your backend URL differs.
+Never upload your ".env" file or expose database credentials.
 
-## Demo workflow
-1. Register an account with role `jobseeker`.
-2. Register a second account with role `employer`.
-3. Sign in as employer and post a job.
-4. Sign in as job seeker, browse jobs and apply with a resume.
-5. Employer opens Applicants to change application status.
-6. Job seeker opens My Applications to track status.
-7. Use AI Match to compare your skills with job descriptions.
+4. Start the backend
 
-## Admin
-For safety, public registration cannot choose the admin role. Set `ADMIN_EMAIL` in `.env`; registering with that exact email assigns the admin role. In production, use a controlled admin provisioning process and do not expose this email.
+npm start
 
-## Notes
-- Uploaded resumes are stored locally in `backend/uploads/resumes`. For production, use private object storage and access controls.
-- Email delivery is not configured in this starter. Add a verified SMTP provider before enabling email notifications.
-- The AI matcher is a transparent baseline (TF-IDF), not a trained hiring model. It should assist discovery, never make hiring decisions.
-- This is an educational MVP. Before production, add rate limiting, email verification, password reset, stronger audit logging, malware scanning, privacy/retention controls and automated tests.
+The server uses the port provided by the hosting platform or defaults to port 5000.
+
+5. Health Check
+
+GET /api/health
+
+🔐 Security
+
+- Password hashing using bcrypt
+- JWT-based authentication
+- Role-based authorization
+- Resume upload size restrictions
+- Environment-based secret management
+
+📌 Project Status
+
+Development and deployment in progress.
+
+👨‍💻 Developer
+
+Danish Amir
+
+Python Developer | AI/ML Enthusiast
+
+- GitHub: https://github.com/amird8654-art
+- Project Repository: https://github.com/amird8654-art/settle.ai
+
+---
+
+settle.ai — Find opportunities. Build your future.
