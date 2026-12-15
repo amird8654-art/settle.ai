@@ -1,4 +1,4 @@
-# BrightBridge AI — Smart Job & Recruitment Platform
+# settle.ai — Smart Job & Recruitment Platform
 
 A full-stack recruitment platform with:
 - Job seeker, employer and admin roles
