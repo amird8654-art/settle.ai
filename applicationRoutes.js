@@ -1,0 +1,10 @@
+const router = require("express").Router();
+const c = require("../controllers/applicationController");
+const auth = require("../middleware/auth");
+const roles = require("../middleware/roles");
+const upload = require("../middleware/upload");
+router.post("/apply", auth, roles("jobseeker"), upload.single("resume"), c.apply);
+router.get("/my", auth, roles("jobseeker"), c.mine);
+router.get("/job/:jobId", auth, roles("employer","admin"), c.forJob);
+router.patch("/:id/status", auth, roles("employer","admin"), c.updateStatus);
+module.exports = router;
